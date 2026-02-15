@@ -1,46 +1,25 @@
-# Astro Starter Kit: Basics
+# SPROCH.DEV 2.0
 
-```sh
-npm create astro@latest -- --template basics
-```
+Live Preview: [https://sproch.dev/](https://sproch.dev/)
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+A minimalist, brutalist-inspired portfolio designed for frontend engineers who value technical precision and elegant motion. It features a high-contrast layout with a focus on typography, architected with Astro 5 and React 19 to ensure maximum performance and a seamless user experience.
 
-## 🚀 Project Structure
+This portfolio is built to showcase a professional "arsenal" of modern web technologies while maintaining a raw, sophisticated aesthetic.
 
-Inside of your Astro project, you'll see the following folders and files:
-
-```text
-/
-├── public/
-│   └── favicon.svg
-├── src
-│   ├── assets
-│   │   └── astro.svg
-│   ├── components
-│   │   └── Welcome.astro
-│   ├── layouts
-│   │   └── Layout.astro
-│   └── pages
-│       └── index.astro
-└── package.json
-```
-
-To learn more about the folder structure of an Astro project, refer to [our guide on project structure](https://docs.astro.build/en/basics/project-structure/).
-
-## 🧞 Commands
+## Commands
 
 All commands are run from the root of the project, from a terminal:
 
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
+| Command             | Action                                           |
+| :------------------ | :----------------------------------------------- |
+| `npm install`       | Installs dependencies                            |
+| `npm run dev`       | Starts local dev server at `localhost:4321`      |
+| `npm run build`     | Build your production site to `./dist/`          |
+| `npm run preview`   | Preview your build locally, before deploying     |
+| `npm run astro ...` | Run CLI commands like `astro add`, `astro check` |
 
-## 👀 Want to learn more?
+## Support
 
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+If you have questions about the implementation or want to discuss frontend architecture, you can reach out via [tomek.sproch@gmail.com](mailto:tomek.sproch@gmail.com) or open a Github Issue.
+
+Copyright © 2026 SPROCH.DEV. All rights reserved.
