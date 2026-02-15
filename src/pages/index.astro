@@ -1,11 +1,51 @@
 ---
-import Welcome from '../components/Welcome.astro';
-import Layout from '../layouts/Layout.astro';
+import Hero from "@/components/Hero.astro";
+import Layout from "../layouts/Layout.astro";
+import { Manifesto } from "@/components/Manifesto.tsx";
+import { Works } from "@/components/Works";
+import imgValentine from "@/assets/img/works/valentine-app.png";
+import imgWorkly from "@/assets/img/works/workly-app.png";
+import imgSproch from "@/assets/img/works/sproch-dev.png";
 
-// Welcome to Astro! Wondering what to do next? Check out the Astro documentation at https://docs.astro.build
-// Don't want to use any of this? Delete everything in this file, the `assets`, `components`, and `layouts` directories, and start fresh.
+const WORKS_DATA = [
+  {
+    id: "01",
+    title: "VALENTINE",
+    subtitle: "App",
+    stack: "NEXT.JS 15 / TAILWIND V4 / FRAMER MOTION",
+    role: "FRONTEND ENGINEER",
+    year: "2025",
+    image: imgValentine,
+    github: "https://github.com/tomeksproch/valentine-app",
+    live: "https://valentine-app-teal.vercel.app/",
+  },
+  {
+    id: "02",
+    title: "WORKLY",
+    subtitle: "App",
+    stack: "NEXT.JS 15 / MONGODB / BETTER-AUTH",
+    role: "FULLSTACK DEVELOPER",
+    year: "2024",
+    image: imgWorkly,
+    github: "https://github.com/tomeksproch/workly-job-search-app",
+    live: "https://workly-lac.vercel.app/",
+  },
+  {
+    id: "03",
+    title: "SPROCH",
+    subtitle: "Dev 2.0",
+    stack: "ASTRO / REACT 19 / TAILWIND V4",
+    role: "CREATIVE DEVELOPER",
+    year: "2026",
+    image: imgSproch,
+    github: "https://github.com/tomksproch",
+    live: "#",
+  },
+];
 ---
 
 <Layout>
-	<Welcome />
+  <Hero />
+  <Manifesto client:load />
+  <Works works={WORKS_DATA} client:load />
 </Layout>

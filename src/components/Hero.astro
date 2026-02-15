@@ -1,0 +1,18 @@
+---
+import { HeroAnimation } from "./HeroAnimation";
+import { Marquee } from "./Marquee";
+import heroImage from "@/assets/img/hero/tomek-hero.png";
+---
+
+<section
+  id="hero"
+  class="relative flex h-screen w-full flex-col overflow-hidden bg-black text-white"
+>
+  <div class="relative flex-grow overflow-hidden">
+    <HeroAnimation backgroundImage={heroImage} client:load />
+  </div>
+
+  <div class="relative z-20 w-full shrink-0">
+    <Marquee client:load />
+  </div>
+</section>

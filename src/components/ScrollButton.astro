@@ -1,0 +1,99 @@
+---
+
+---
+
+<button
+  id="global-scroll-btn"
+  class="group fixed bottom-8 right-8 z-50 flex hidden h-24 w-24 cursor-pointer items-center justify-center rounded-full border border-white/10 bg-black/40 backdrop-blur-md transition-transform hover:scale-110 md:flex"
+  aria-label="Scroll to next section"
+>
+  <svg
+    class="absolute inset-0 h-full w-full animate-[spin_10s_linear_infinite] opacity-80 group-hover:opacity-100"
+    viewBox="0 0 100 100"
+    width="100"
+    height="100"
+  >
+    <defs>
+      <path
+        id="circle"
+        d="M 50, 50 m -37, 0 a 37,37 0 1,1 74,0 a 37,37 0 1,1 -74,0"></path>
+    </defs>
+    <text font-size="11.5">
+      <textPath
+        id="scroll-text"
+        xlink:href="#circle"
+        class="font-space-mono fill-white text-[10px] uppercase tracking-[0.25em]"
+      >
+        • scroll down • scroll down
+      </textPath>
+    </text>
+  </svg>
+
+  <svg
+    id="scroll-arrow"
+    class="relative h-6 w-6 text-white transition-transform duration-500"
+    fill="none"
+    viewBox="0 0 24 24"
+    stroke="currentColor"
+  >
+    <path
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      stroke-width="2"
+      d="M19 14l-7 7m0 0l-7-7m7 7V3"></path>
+  </svg>
+</button>
+
+<script>
+  const btn = document.getElementById("global-scroll-btn");
+  const arrow = document.getElementById("scroll-arrow");
+  const scrollText = document.getElementById("scroll-text");
+  let isAtBottom = false;
+
+  if (!btn || !arrow || !scrollText) {
+    throw new Error("ScrollButton elements not found");
+  }
+
+  function checkScrollPosition() {
+    if (!arrow || !scrollText) return;
+
+    const scrollPosition = window.scrollY + window.innerHeight;
+    const documentHeight = document.documentElement.scrollHeight;
+
+    if (scrollPosition >= documentHeight - 50) {
+      isAtBottom = true;
+      arrow.style.transform = "rotate(180deg)";
+      scrollText.textContent = "• scroll up • scroll up";
+    } else {
+      isAtBottom = false;
+      arrow.style.transform = "rotate(0deg)";
+      scrollText.textContent = "• scroll down • scroll down";
+    }
+  }
+
+  btn.addEventListener("click", () => {
+    if (isAtBottom) {
+      window.lenis.scrollTo(0, {
+        duration: 2.5,
+        easing: (t: number) => 1 - Math.pow(1 - t, 4),
+      });
+      return;
+    }
+
+    const sections = Array.from(document.querySelectorAll("section, footer"));
+
+    const nextSection = sections.find((section) => {
+      const rect = section.getBoundingClientRect();
+      return rect.top > 100;
+    });
+
+    if (nextSection) {
+      window.lenis.scrollTo(nextSection as HTMLElement, {
+        duration: 1.5,
+        easing: (t: number) => 1 - Math.pow(1 - t, 4),
+      });
+    }
+  });
+
+  window.addEventListener("scroll", checkScrollPosition);
+</script>
