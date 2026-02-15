@@ -19,10 +19,12 @@
   html {
     font-family: var(--font-space-mono);
     scroll-behavior: smooth;
-    background-color: var(--color-paper);
+    background-color: var(--color-ink);
     color: var(--color-ink);
     position: relative;
     min-height: 100%;
+    height: -webkit-fill-available;
+    overflow-x: hidden;
   }
 
   html::after {
