@@ -3,24 +3,14 @@ import Hero from "@/components/Hero.astro";
 import Layout from "../layouts/Layout.astro";
 import { Manifesto } from "@/components/Manifesto.tsx";
 import { Works } from "@/components/Works";
-import imgValentine from "@/assets/img/works/valentine-app.png";
+import imgValentine from "@/assets/img/works/valentine-app-v2.png";
 import imgWorkly from "@/assets/img/works/workly-app.png";
 import imgSproch from "@/assets/img/works/sproch-dev.png";
+import imgOzelife from "@/assets/img/works/oze-life-app.png";
 
 const WORKS_DATA = [
   {
     id: "01",
-    title: "VALENTINE",
-    subtitle: "App",
-    stack: "NEXT.JS 15 / TAILWIND V4 / FRAMER MOTION",
-    role: "FRONTEND ENGINEER",
-    year: "2025",
-    image: imgValentine,
-    github: "https://github.com/tomeksproch/valentine-app",
-    live: "https://valentine-app-teal.vercel.app/",
-  },
-  {
-    id: "02",
     title: "WORKLY",
     subtitle: "App",
     stack: "NEXT.JS 15 / MONGODB / BETTER-AUTH",
@@ -31,7 +21,29 @@ const WORKS_DATA = [
     live: "https://workly-lac.vercel.app/",
   },
   {
+    id: "02",
+    title: "VALENTINE",
+    subtitle: "App",
+    stack: "NEXT.JS 15 / TAILWIND V4 / FRAMER MOTION",
+    role: "FRONTEND ENGINEER",
+    year: "2025",
+    image: imgValentine,
+    github: "https://github.com/tomeksproch/valentine-app",
+    live: "https://valentine-app-teal.vercel.app/",
+  },
+  {
     id: "03",
+    title: "OZE-LIFE",
+    subtitle: "App",
+    stack: "DJANGO / JS / BOOTSTRAP",
+    role: "FULLSTACK DEVELOPER",
+    year: "2023",
+    image: imgOzelife,
+    github: "",
+    live: "https://ozelife.agh.edu.pl/",
+  },
+  {
+    id: "04",
     title: "SPROCH",
     subtitle: "Dev 2.0",
     stack: "ASTRO / REACT 19 / TAILWIND V4",

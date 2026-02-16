@@ -14,7 +14,7 @@ interface WorkItem {
   stack: string;
   role: string;
   year: string;
-  image: any;
+  image: AstroImage;
   github: string;
   live: string;
 }
@@ -36,6 +36,7 @@ export const Works = ({ works }: { works: WorkItem[] }) => {
       transition: { duration: 0.8, ease: [0.16, 1, 0.3, 1] as any },
     },
   };
+
   return (
     <section
       id="work"
@@ -103,29 +104,39 @@ export const Works = ({ works }: { works: WorkItem[] }) => {
               </div>
 
               <div className="relative flex flex-col items-end gap-6">
-                <div className="relative w-full h-48 md:w-80 md:h-44 overflow-hidden bg-ink/5 shadow-2xl">
-                  <motion.img
-                    src={work.image.src}
-                    alt={work.title}
-                    className="w-full h-full object-cover grayscale transition-all duration-700 ease-in-out group-hover:grayscale-0 group-hover:scale-105"
-                  />
-                  <div className="absolute inset-0 bg-ink/10 opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
-                </div>
-
-                <div className="flex gap-6 font-space-mono text-[10px] uppercase tracking-tighter font-bold text-ink">
-                  <a
-                    href={work.github}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="hover:opacity-50 transition-opacity"
-                  >
-                    Github ↗
-                  </a>
+                <div className="relative h-48 w-full overflow-hidden bg-ink/5 shadow-2xl md:h-44 md:w-80">
                   <a
                     href={work.live}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="hover:opacity-50 transition-opacity"
+                    className="block h-full w-full cursor-pointer"
+                  >
+                    <motion.img
+                      src={work.image.src}
+                      alt={work.title}
+                      className="h-full w-full object-cover grayscale transition-all duration-700 ease-in-out group-hover:scale-105 group-hover:grayscale-0"
+                    />
+                    <div className="absolute inset-0 transition-opacity duration-500 bg-ink/10 opacity-0 group-hover:opacity-100" />
+                  </a>
+                </div>
+
+                <div className="flex gap-6 font-space-mono text-[10px] font-bold uppercase tracking-tighter text-ink">
+                  {work.github && (
+                    <a
+                      href={work.github}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="transition-opacity hover:opacity-50"
+                    >
+                      Github ↗
+                    </a>
+                  )}
+
+                  <a
+                    href={work.live}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="transition-opacity hover:opacity-50"
                   >
                     Live Demo ↗
                   </a>
